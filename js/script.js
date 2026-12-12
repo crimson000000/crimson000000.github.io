@@ -72,45 +72,59 @@ window.throttle = (func, limit) => {
   window._$$ = (selector) => document.querySelectorAll(selector);
 
   // dark_mode
-  const themeButton = document.createElement("a");
-  themeButton.className = "nav-icon dark-mode-btn";
-  _$("#sub-nav").append(themeButton);
-
   const osMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
   function setTheme(config) {
     const isAuto = config === "auto";
     const isDark = config === "true" || (isAuto && osMode);
 
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : null);
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
     localStorage.setItem("dark_mode", config);
 
-    themeButton.id = `nav-${
-      config === "true"
-        ? "moon"
-        : config === "false"
-        ? "sun"
-        : "circle-half-stroke"
-    }-btn`;
+    if (themeButton) {
+      themeButton.id = `nav-${
+        config === "true"
+          ? "moon"
+          : config === "false"
+          ? "sun"
+          : "circle-half-stroke"
+      }-btn`;
+    }
 
     document.body.dispatchEvent(
-      new CustomEvent(`${isDark ? "dark" : "light"}-theme-set`)
+      new CustomEvent("reimu:theme-set", {
+        detail: { isDark, mode: config },
+      })
     );
   }
+
+  const dmConfig = window.REIMU_CONFIG?.dark_mode || {};
+  let themeButton = null;
+
+  if (dmConfig.button !== false) {
+    themeButton = document.createElement("a");
+    themeButton.className = "nav-icon dark-mode-btn";
+    _$("#sub-nav")?.append(themeButton);
+
+    themeButton.addEventListener(
+      "click",
+      throttle(() => {
+        const modes = ["auto", "false", "true"];
+        const nextMode =
+          modes[(modes.indexOf(localStorage.getItem("dark_mode")) + 1) % 3];
+        setTheme(nextMode);
+      }, 1000)
+    );
+  }
+
   const savedMode =
     localStorage.getItem("dark_mode") ||
     document.documentElement.getAttribute("data-theme-mode") ||
     "auto";
   setTheme(savedMode);
-
-  themeButton.addEventListener(
-    "click",
-    throttle(() => {
-      const modes = ["auto", "false", "true"];
-      const nextMode =
-        modes[(modes.indexOf(localStorage.getItem("dark_mode")) + 1) % 3];
-      setTheme(nextMode);
-    }, 1000)
-  );
 
   let oldScrollTop = 0;
   document.addEventListener("scroll", () => {
@@ -152,7 +166,7 @@ window.throttle = (func, limit) => {
       --red-5: color-mix(in srgb, var(--md-sys-color-primary-light) 15%, white);
       --red-5-5: color-mix(in srgb, var(--md-sys-color-primary-light) 10%, white);
       --red-6: color-mix(in srgb, var(--md-sys-color-primary-light) 5%, white);
-    
+
       --color-border: var(--red-3);
       --color-link: var(--red-1);
       --color-meta-shadow: var(--red-6);
@@ -160,7 +174,7 @@ window.throttle = (func, limit) => {
       --color-red-6-shadow: var(--red-2);
       --color-red-3-shadow: var(--red-3);
     }
-    
+
     [data-theme="dark"]:root {
       --red-0: var(--red-1);
       --red-1: color-mix(in srgb, var(--md-sys-color-primary-dark) 90%, white);
@@ -170,7 +184,7 @@ window.throttle = (func, limit) => {
       --red-5: color-mix(in srgb, var(--md-sys-color-primary-dark) 20%, transparent);
       --red-5-5: color-mix(in srgb, var(--md-sys-color-primary-dark) 10%, transparent);
       --red-6: color-mix(in srgb, var(--md-sys-color-primary-dark) 5%, transparent);
-      
+
       --color-border: var(--red-5);
     }
     `;

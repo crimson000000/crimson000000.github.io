@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Colorful rhythm disc">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#31d7ef"/>
+      <stop offset=".25" stop-color="#82e66d"/>
+      <stop offset=".5" stop-color="#ffe35a"/>
+      <stop offset=".75" stop-color="#ff70b7"/>
+      <stop offset="1" stop-color="#9b7bff"/>
+    </linearGradient>
+    <radialGradient id="face">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#ecfcff"/>
+      <stop offset="1" stop-color="#c8f5fb"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="url(#face)" stroke="url(#ring)" stroke-width="12"/>
+  <circle cx="100" cy="100" r="68" fill="none" stroke="url(#ring)" stroke-width="7" stroke-dasharray="16 8"/>
+  <circle cx="100" cy="100" r="43" fill="#fff" stroke="#31d7ef" stroke-width="5"/>
+  <path d="M91 66v53a17 17 0 1 1-9-15V77l40-8v40a17 17 0 1 1-9-15V61z" fill="url(#ring)"/>
+</svg>
