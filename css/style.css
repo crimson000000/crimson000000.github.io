@@ -1982,6 +1982,10 @@ button {
   background: var(--color-mobile-nav-background);
   max-height: calc(100vh - 100px);
 }
+pre,
+code {
+  tab-size: 4;
+}
 .article-entry pre,
 .article-entry .highlight {
   background: var(--highlight-background);
