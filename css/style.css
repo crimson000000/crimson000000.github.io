@@ -1683,6 +1683,9 @@ button {
   color: #fff;
   background-color: var(--red-1);
 }
+.utterances {
+  max-width: none !important;
+}
 .archives-outer-wrap {
   background: var(--color-wrap);
   border-radius: 12px;
